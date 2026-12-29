@@ -30,6 +30,31 @@ window.TOOL_HUB_DATA = [
     }
   },
   {
+    id: "audiobook",
+    featured: false,
+    category: "learning",
+    status: "tool",
+    tone: "amber",
+    href: "./tools/audiobook/",
+    icon: "headphones",
+    title: {
+      zh: "有声书小工具",
+      en: "Audiobook Studio"
+    },
+    description: {
+      zh: "导入文字或文章自动朗读，也支持直接打开本机声音文件收听；可调倍速、定时关闭、自动记住听到哪。",
+      en: "Turn text into audio with automatic chapter detection and sleep timer, or play local audio files with saved progress."
+    },
+    tags: {
+      zh: ["打开即用", "自动朗读", "本地保存"],
+      en: ["Ready Now", "Speech", "Local Save"]
+    },
+    badge: {
+      zh: "网页直用",
+      en: "Web Tool"
+    }
+  },
+  {
     id: "quickedit",
     featured: false,
     category: "utility",
@@ -102,31 +127,6 @@ window.TOOL_HUB_DATA = [
     badge: {
       zh: "开源项目",
       en: "Open Source"
-    }
-  },
-  {
-    id: "audiobook",
-    featured: false,
-    category: "learning",
-    status: "soon",
-    tone: "amber",
-    href: "./tools/audiobook/",
-    icon: "headphones",
-    title: {
-      zh: "有声书小工具",
-      en: "Audiobook Studio"
-    },
-    description: {
-      zh: "正在规划中的新工具，准备把阅读和收听做成清爽好用的个人网页，做完后直接在这里点开就用。",
-      en: "Upcoming personal audiobook tool — once ready, it will live right inside this sub-page."
-    },
-    tags: {
-      zh: ["筹备中", "即将上线"],
-      en: ["Planned", "Coming Soon"]
-    },
-    badge: {
-      zh: "开发中",
-      en: "In Progress"
     }
   }
 ];

@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>有声书小工具 · JOJO 的工具主页</title>
+  <title data-zh="有声书 · JOJO 的工具主页" data-en="Audiobook Studio · JOJO Hub">有声书 · JOJO 的工具主页</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="stylesheet" href="../../assets/styles.css" />
+  <link rel="stylesheet" href="./audiobook.css" />
 </head>
 <body>
   <header class="topbar">
@@ -35,39 +36,211 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
         </span>
         <div>
-          <span class="badge soon" style="margin-bottom: 10px;">
+          <span class="badge tool" style="margin-bottom: 10px;">
             <span class="badge-dot"></span>
-            <span data-zh="开发中 · 预留入口" data-en="In Progress · Coming Soon">开发中 · 预留入口</span>
+            <span data-zh="网页直用 · 本地保存" data-en="Ready Now · Local Only">网页直用 · 本地保存</span>
           </span>
           <h1 data-zh="有声书小工具" data-en="Audiobook Studio">有声书小工具</h1>
-          <p data-zh="这里已经提前留好了子页面位置。等有声书工具做好后，直接放进来就能从主页点开使用。"
-             data-en="This sub-page is reserved for the upcoming audiobook tool. Once it's built, you'll be able to open and use it directly from here.">
-            这里已经提前留好了子页面位置。等有声书工具做好后，直接放进来就能从主页点开使用。
+          <p data-zh="把文章或小说文字自动读出来，也可以直接打开本机的音频文件来听。进度自动记住，所有内容只留在你的设备上。"
+             data-en="Turn any text into a listenable audiobook with browser speech, or play your local audio files with remembered progress. Everything stays on your device.">
+            把文章或小说文字自动读出来，也可以直接打开本机的音频文件来听。进度自动记住，所有内容只留在你的设备上。
           </p>
         </div>
       </div>
-
-      <div class="btn-row">
-        <a class="btn" href="../../" data-zh="先回主页" data-en="Back Home">先回主页</a>
-      </div>
     </div>
 
-    <div class="note-box amber">
-      <span aria-hidden="true">🛠️</span>
-      <span data-zh="下一步只需要把新做好的有声书页面放进 tools/audiobook/ 文件夹，并把 data/tools.js 里这一项的状态改成“在线运行”或“网页直用”，主页就会自动更新。"
-            data-en="When ready, drop the audiobook page into tools/audiobook/ and update its status in data/tools.js — the homepage card updates automatically.">
-        下一步只需要把新做好的有声书页面放进 tools/audiobook/ 文件夹，并把 data/tools.js 里这一项的状态改成“在线运行”或“网页直用”，主页就会自动更新。
-      </span>
+    <div class="ab-mode-switch" role="tablist">
+      <button class="ab-mode-btn active" type="button" id="mode-tts" data-zh="文字转朗读" data-en="Read Text Aloud">文字转朗读</button>
+      <button class="ab-mode-btn" type="button" id="mode-audio" data-zh="本地音频播放" data-en="Local Audio Files">本地音频播放</button>
+    </div>
+
+    <div class="ab-layout">
+      <!-- Sidebar: Text Bookshelf -->
+      <aside class="ab-sidebar" id="tts-sidebar">
+        <div class="ab-panel">
+          <div class="ab-panel-head">
+            <h2 data-zh="我的书架" data-en="Bookshelf">我的书架</h2>
+          </div>
+          <div class="ab-import-grid">
+            <button class="ab-import-btn" type="button" id="btn-import-text" data-zh="＋ 导入文件" data-en="+ Import File">＋ 导入文件</button>
+            <button class="ab-import-btn" type="button" id="btn-paste-text" data-zh="＋ 粘贴文字" data-en="+ Paste Text">＋ 粘贴文字</button>
+            <input type="file" id="file-text-input" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden />
+          </div>
+          <div class="ab-book-list" id="book-list"></div>
+        </div>
+
+        <div class="ab-panel" id="chapter-panel" hidden>
+          <div class="ab-panel-head">
+            <h2 data-zh="章节目录" data-en="Chapters">章节目录</h2>
+          </div>
+          <div class="ab-chapter-list" id="chapter-list"></div>
+        </div>
+      </aside>
+
+      <!-- Sidebar: Local Audio Playlist -->
+      <aside class="ab-sidebar" id="audio-sidebar" hidden>
+        <div class="ab-panel">
+          <div class="ab-panel-head">
+            <h2 data-zh="播放列表" data-en="Playlist">播放列表</h2>
+            <button class="ab-tiny-btn" type="button" id="btn-add-audio" data-zh="＋ 添加" data-en="+ Add">＋ 添加</button>
+          </div>
+          <div class="ab-track-list" id="track-list"></div>
+        </div>
+      </aside>
+
+      <!-- Main View: TTS Reader -->
+      <section class="ab-reader-card" id="view-tts">
+        <div class="ab-reader-head">
+          <div>
+            <h2 class="ab-reader-title" id="reader-title">示例书 · 早晨五分钟听读</h2>
+            <p class="ab-reader-sub" id="reader-sub"></p>
+          </div>
+          <div class="ab-font-controls">
+            <button class="ab-tiny-btn" type="button" id="font-dec" aria-label="减小字号">A-</button>
+            <button class="ab-tiny-btn" type="button" id="font-inc" aria-label="增大字号">A+</button>
+          </div>
+        </div>
+
+        <div class="ab-player">
+          <div class="ab-player-main">
+            <div class="ab-transport">
+              <button class="ab-ctrl-btn" type="button" id="btn-prev" aria-label="上一句" title="上一句">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+              </button>
+              <button class="ab-ctrl-btn play" type="button" id="btn-play" aria-label="播放" title="播放 / 暂停"></button>
+              <button class="ab-ctrl-btn" type="button" id="btn-next" aria-label="下一句" title="下一句">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+            </div>
+
+            <div class="ab-settings">
+              <select class="ab-select" id="voice-select" aria-label="选择声音"></select>
+              <select class="ab-select" id="rate-select" aria-label="语速">
+                <option value="0.75">0.75×</option>
+                <option value="1" selected>1.0×</option>
+                <option value="1.25">1.25×</option>
+                <option value="1.5">1.5×</option>
+                <option value="1.75">1.75×</option>
+                <option value="2">2.0×</option>
+              </select>
+              <select class="ab-select" id="sleep-select" aria-label="定时关闭">
+                <option value="0" data-zh="不定时" data-en="No timer">不定时</option>
+                <option value="10" data-zh="10 分钟后停" data-en="Stop in 10m">10 分钟后停</option>
+                <option value="20" data-zh="20 分钟后停" data-en="Stop in 20m">20 分钟后停</option>
+                <option value="30" data-zh="30 分钟后停" data-en="Stop in 30m">30 分钟后停</option>
+                <option value="60" data-zh="60 分钟后停" data-en="Stop in 60m">60 分钟后停</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ab-progress-row">
+            <input class="ab-range" type="range" id="progress-range" min="0" max="0" value="0" aria-label="阅读进度" />
+            <span class="ab-progress-label" id="progress-label">0 / 0</span>
+          </div>
+
+          <div class="ab-status-note">
+            <span id="status-text" data-zh="已准备好，点击播放开始收听" data-en="Ready — press Play to start listening">已准备好，点击播放开始收听</span>
+            <span class="ab-timer-badge" id="timer-badge"></span>
+          </div>
+        </div>
+
+        <div class="ab-script" id="script-area" aria-live="polite"></div>
+      </section>
+
+      <!-- Main View: Local Audio Files -->
+      <section class="ab-reader-card" id="view-audio" hidden>
+        <div class="ab-dropzone" id="audio-dropzone">
+          <strong data-zh="点击选择或拖入本机音频文件" data-en="Click or drop local audio files">点击选择或拖入本机音频文件</strong>
+          <p data-zh="支持常见声音文件（mp3、m4a、wav、ogg、flac），只在你设备里播放，不会上传，并自动记住听到哪里。"
+             data-en="Supports mp3, m4a, wav, ogg, flac. Plays locally with auto-saved playback position.">
+            支持常见声音文件（mp3、m4a、wav、ogg、flac），只在你设备里播放，不会上传，并自动记住听到哪里。
+          </p>
+          <input type="file" id="file-audio-input" accept="audio/*,.mp3,.m4a,.m4b,.wav,.ogg,.flac" multiple hidden />
+        </div>
+
+        <div class="ab-reader-head">
+          <div>
+            <h2 class="ab-reader-title" id="audio-track-title" data-zh="暂未选择音频" data-en="No track selected">暂未选择音频</h2>
+            <p class="ab-reader-sub" id="audio-track-sub" data-zh="先在上方添加一个或多个文件" data-en="Add one or more files above">先在上方添加一个或多个文件</p>
+          </div>
+        </div>
+
+        <div class="ab-player">
+          <div class="ab-player-main">
+            <div class="ab-transport">
+              <button class="ab-ctrl-btn" type="button" id="audio-prev" aria-label="上一首">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+              </button>
+              <button class="ab-tiny-btn" type="button" id="audio-back15">-15s</button>
+              <button class="ab-ctrl-btn play" type="button" id="audio-play" aria-label="播放"></button>
+              <button class="ab-tiny-btn" type="button" id="audio-fwd30">+30s</button>
+              <button class="ab-ctrl-btn" type="button" id="audio-next" aria-label="下一首">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+            </div>
+
+            <div class="ab-settings">
+              <select class="ab-select" id="audio-rate" aria-label="倍速">
+                <option value="0.75">0.75×</option>
+                <option value="1" selected>1.0×</option>
+                <option value="1.25">1.25×</option>
+                <option value="1.5">1.5×</option>
+                <option value="1.75">1.75×</option>
+                <option value="2">2.0×</option>
+              </select>
+              <select class="ab-select" id="audio-sleep" aria-label="定时关闭">
+                <option value="0" data-zh="不定时" data-en="No timer">不定时</option>
+                <option value="10" data-zh="10 分钟后停" data-en="Stop in 10m">10 分钟后停</option>
+                <option value="20" data-zh="20 分钟后停" data-en="Stop in 20m">20 分钟后停</option>
+                <option value="30" data-zh="30 分钟后停" data-en="Stop in 30m">30 分钟后停</option>
+                <option value="60" data-zh="60 分钟后停" data-en="Stop in 60m">60 分钟后停</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ab-progress-row">
+            <input class="ab-range" type="range" id="audio-range" min="0" max="100" value="0" step="0.5" aria-label="播放进度" />
+            <span class="ab-progress-label" id="audio-time">00:00 / 00:00</span>
+          </div>
+
+          <div class="ab-status-note">
+            <span data-zh="提示：重新选择同一个文件会自动跳回上次停下的位置。" data-en="Tip: Re-selecting the same file resumes where you left off.">提示：重新选择同一个文件会自动跳回上次停下的位置。</span>
+            <span class="ab-timer-badge" id="audio-timer-badge"></span>
+          </div>
+        </div>
+
+        <audio id="audio-el" preload="metadata" hidden></audio>
+      </section>
     </div>
   </main>
+
+  <!-- Paste Text Modal -->
+  <div class="ab-modal-backdrop" id="paste-modal" hidden>
+    <div class="ab-modal" role="dialog" aria-modal="true" aria-labelledby="paste-modal-title">
+      <h3 id="paste-modal-title" data-zh="粘贴文字加入书架" data-en="Paste Text to Bookshelf">粘贴文字加入书架</h3>
+      <div class="ab-field">
+        <label for="paste-title" data-zh="标题" data-en="Title">标题</label>
+        <input class="ab-input" id="paste-title" type="text" placeholder="比如：第一章 学习笔记" data-placeholder-zh="比如：第一章 学习笔记" data-placeholder-en="e.g. Chapter 1 Notes" />
+      </div>
+      <div class="ab-field">
+        <label for="paste-body" data-zh="正文（空行分段，以“第X章”开头会自动生成目录）" data-en="Content (blank lines split paragraphs; Chapter headings auto-build TOC)">正文（空行分段，以“第X章”开头会自动生成目录）</label>
+        <textarea class="ab-textarea" id="paste-body" placeholder="在这里粘贴想听的文章、书稿或笔记..." data-placeholder-zh="在这里粘贴想听的文章、书稿或笔记..." data-placeholder-en="Paste text you want to listen to..."></textarea>
+      </div>
+      <div class="ab-modal-actions">
+        <button class="btn" type="button" id="paste-cancel" data-zh="取消" data-en="Cancel">取消</button>
+        <button class="btn primary" type="button" id="paste-save" data-zh="加入书架并打开" data-en="Add & Open">加入书架并打开</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© 2026 JOJO</span>
-      <span data-zh="敬请期待" data-en="Coming soon">敬请期待</span>
+      <span data-zh="纯本地运行 · 书籍和进度只留在你自己的设备里" data-en="Local-first · Your books and progress stay on your device">纯本地运行 · 书籍和进度只留在你自己的设备里</span>
     </div>
   </footer>
 
   <script src="../../assets/app.js"></script>
+  <script src="./audiobook.js"></script>
 </body>
 </html>
