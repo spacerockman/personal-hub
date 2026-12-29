@@ -1,8 +1,8 @@
 /* ============================================================
-   Tool registry — exactly 3 focused entries:
-   1. PTE Memory Helper (direct jump to external app)
-   2. Audiobook Studio (runs as sub-page)
-   3. Qimen Dunjia (runs as sub-page)
+   Tool registry — 3 focused entries:
+   1. PTE Memory Helper (direct jump to hosted standalone app)
+   2. Audiobook ("听书") (direct jump to home Wi-Fi app at 192.168.0.253:8787)
+   3. Qimen Dunjia (runs directly as built-in sub-page)
    ============================================================ */
 
 window.TOOL_HUB_DATA = [
@@ -27,33 +27,41 @@ window.TOOL_HUB_DATA = [
       en: ["External App", "Sign-in", "Cloud Sync"]
     },
     badge: {
-      zh: "跳转打开",
-      en: "External"
+      zh: "在线跳转",
+      en: "Online"
+    },
+    cta: {
+      zh: "打开应用",
+      en: "Open app"
     }
   },
   {
     id: "audiobook",
-    external: false,
-    category: "subpage",
+    external: true,
+    category: "external",
     status: "tool",
     tone: "amber",
-    href: "./tools/audiobook/",
+    href: "http://192.168.0.253:8787/",
     icon: "headphones",
     title: {
-      zh: "有声书",
-      en: "Audiobook Studio"
+      zh: "听书 · 有声书",
+      en: "Audiobook (Home)"
     },
     description: {
-      zh: "导入或粘贴文字自动朗读，也支持直接打开本机音频文件收听；可调倍速、定时关闭、自动记住进度。",
-      en: "Turn text into spoken chapters or play local audio files right inside this sub-page with speed control, sleep timer, and saved progress."
+      zh: "连上家里的无线网后，点开直接进入你做好的“听书”页面（显卡声音加速，保留你的书架和进度）。",
+      en: "Opens your existing home audiobook server (GPU-accelerated voices, bookshelf, and progress). Available on home Wi-Fi."
     },
     tags: {
-      zh: ["站内运行", "自动朗读", "本地保存"],
-      en: ["Sub-page", "Speech", "Local Save"]
+      zh: ["家里无线网", "已有书架", "显卡朗读"],
+      en: ["Home Wi-Fi", "Bookshelf", "GPU Voices"]
     },
     badge: {
-      zh: "站内子页面",
-      en: "Sub-page"
+      zh: "家里直连",
+      en: "Home LAN"
+    },
+    cta: {
+      zh: "打开听书",
+      en: "Open app"
     }
   },
   {
@@ -69,12 +77,12 @@ window.TOOL_HUB_DATA = [
       en: "Qimen Dunjia"
     },
     description: {
-      zh: "打开即用的九宫格排盘工具，支持实时排盘和自选时间，点击任意宫位可查看详细解读与格局分析。",
-      en: "Instant 9-palace chart calculator inside this sub-page with live time, custom date/time, and click-to-inspect palace readings."
+      zh: "打开即用的九宫格排盘工具，使用你本地的同一套算法直接在浏览器里计算，出门也能随时打开。",
+      en: "Instant 9-palace chart calculator built right into this sub-page using the same engine — works anywhere."
     },
     tags: {
-      zh: ["站内运行", "实时排盘", "本地计算"],
-      en: ["Sub-page", "Live Chart", "Local"]
+      zh: ["站内运行", "实时排盘", "随时可用"],
+      en: ["Sub-page", "Live Chart", "Anywhere"]
     },
     badge: {
       zh: "站内子页面",

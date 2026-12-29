@@ -159,11 +159,13 @@
           const tagsHtml = (item.tags[lang] || [])
             .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
             .join("");
-          const cardCta = isExternal
-            ? lang === "en"
-              ? "Open app"
-              : "跳转到应用"
-            : ctaText;
+          const cardCta = item.cta
+            ? item.cta[lang]
+            : isExternal
+              ? lang === "en"
+                ? "Open app"
+                : "跳转到应用"
+              : ctaText;
           const cardIcon = isExternal ? ICONS.external : ICONS.arrow;
           const linkAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
 

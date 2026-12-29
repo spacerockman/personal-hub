@@ -5,7 +5,7 @@
 ## 当前收录的 3 个工具
 
 - **PTE 记忆助手**：卡片直接跳转到独立应用 `https://pte-memory.onrender.com`
-- **有声书**：站内子页面 `tools/audiobook/`
+- **听书 · 有声书**：卡片直接跳转到家里无线网的服务 `http://192.168.0.253:8787/`
 - **奇门遁甲**：站内子页面 `tools/qimen/`（算法来自 `qfdk/qimen`，已打包到 `qimen-engine.js`，纯浏览器本地计算）
 
 ## 目录说明
