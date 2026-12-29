@@ -39,25 +39,25 @@ window.TOOL_HUB_DATA = [
     id: "audiobook",
     external: true,
     category: "external",
-    status: "tool",
+    status: "live",
     tone: "amber",
-    href: "http://192.168.0.253:8787/",
+    href: "https://jojo-audiobook.onrender.com",
     icon: "headphones",
     title: {
       zh: "听书 · 有声书",
-      en: "Audiobook (Home)"
+      en: "Audiobook Studio"
     },
     description: {
-      zh: "连上家里的无线网后，点开直接进入你做好的“听书”页面（显卡声音加速，保留你的书架和进度）。",
-      en: "Opens your existing home audiobook server (GPU-accelerated voices, bookshelf, and progress). Available on home Wi-Fi."
+      zh: "云端常驻的播客式听书服务，随时打开都能听已有书架和章节；打开后会自动唤醒家里电脑的语音模型来生成新章节。",
+      en: "Cloud-hosted podcast audiobook service. Listen to your bookshelf anywhere; opening the page auto-wakes your home voice model for new chapters."
     },
     tags: {
-      zh: ["家里无线网", "已有书架", "显卡朗读"],
-      en: ["Home Wi-Fi", "Bookshelf", "GPU Voices"]
+      zh: ["云端直达", "已有书架", "自动唤醒模型"],
+      en: ["Cloud App", "Bookshelf", "Auto-wake"]
     },
     badge: {
-      zh: "家里直连",
-      en: "Home LAN"
+      zh: "在线跳转",
+      en: "Online"
     },
     cta: {
       zh: "打开听书",
