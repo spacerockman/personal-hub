@@ -73,16 +73,16 @@ window.TOOL_HUB_DATA = [
     href: "./tools/qimen/",
     icon: "compass",
     title: {
-      zh: "奇门遁甲",
-      en: "Qimen Dunjia"
+      zh: "奇门遁甲 · 玄坛金盘",
+      en: "Qimen Dunjia · 3D Studio"
     },
     description: {
-      zh: "打开即用的九宫格排盘工具，使用你本地的同一套算法直接在浏览器里计算，出门也能随时打开。",
-      en: "Instant 9-palace chart calculator built right into this sub-page using the same engine — works anywhere."
+      zh: "置润/拆补转盘实时起局、九宫盘面与击刑灭象行动清单，内置 Three.js 立体罗盘、3D 灭象实战沙盘、6 步交互教程、内容 Review 与逐字稿。",
+      en: "Interactive 3D Qimen Dunjia workspace with live Zhirun/Chaibu casting, 9-palace board, action checklist, 3D practice sandbox, and a 6-chapter guided tutorial."
     },
     tags: {
-      zh: ["站内运行", "实时排盘", "随时可用"],
-      en: ["Sub-page", "Live Chart", "Anywhere"]
+      zh: ["实时起局", "3D罗盘", "灭象沙盘", "交互教程"],
+      en: ["Live Cast", "3D Compass", "Sandbox", "Tutorial"]
     },
     badge: {
       zh: "站内子页面",

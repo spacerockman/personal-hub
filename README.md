@@ -6,7 +6,7 @@
 
 - **PTE 记忆助手**：卡片直接跳转到独立应用 `https://pte-memory.onrender.com`
 - **听书 · 有声书**：卡片直接跳转到云端服务 `https://jojo-audiobook.onrender.com`（通过反向转发按需自动唤醒家里电脑语音模型）
-- **奇门遁甲**：站内子页面 `tools/qimen/`（算法来自 `qfdk/qimen`，已打包到 `qimen-engine.js`，纯浏览器本地计算）
+- **奇门遁甲（玄坛金盘）**：站内子页面 `tools/qimen/`（置润/拆补实时排盘引擎、Three.js 三维罗盘、3D 灭象实战沙盘、6 步交互教程、内容 Review 与逐字稿，纯浏览器本地运行；前端静态产物构建自 Vite + React + Three.js 源码）
 
 ## 目录说明
 
