@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-zh="JOJO 的工具主页" data-en="JOJO · Personal Tool Hub">JOJO 的工具主页</title>
+  <meta name="description" content="集中展示和使用 JOJO 开发的各类智能工具、学习应用与网页小工具。" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">JJ</span>
+        <span>JOJO</span>
+        <span class="brand-sub" data-zh="个人工具站" data-en="Personal Hub">个人工具站</span>
+      </a>
+      <nav class="topbar-actions" aria-label="主导航">
+        <a class="nav-link" href="#tools" data-zh="全部工具" data-en="Tools">全部工具</a>
+        <a class="nav-link" href="#about" data-zh="关于" data-en="About">关于</a>
+        <button class="icon-btn" type="button" data-lang-toggle aria-label="切换语言">EN</button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深色模式"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          <span data-zh="点开任意卡片，即可进入对应子页面" data-en="Pick any card to open its dedicated page">点开任意卡片，即可进入对应子页面</span>
+        </div>
+        <h1 data-zh="我做的工具，都在这里。" data-en="Everything I build, in one place.">我做的工具，都在这里。</h1>
+        <p class="hero-desc"
+           data-zh="这是我的个人主页和工具总入口，用来收集日常开发的学习助手、网页小工具和智能项目。每个工具都有自己独立的页面，打开就能看说明或直接使用。"
+           data-en="A calm home for my personal tools, learning apps, and AI experiments. Every card opens its own dedicated page with details or an interactive workspace.">
+          这是我的个人主页和工具总入口，用来收集日常开发的学习助手、网页小工具和智能项目。每个工具都有自己独立的页面，打开就能看说明或直接使用。
+        </p>
+      </div>
+      <div class="hero-stats" aria-label="工具统计">
+        <div class="stat">
+          <span class="stat-value" id="stat-total">5</span>
+          <span class="stat-label" data-zh="收录项目" data-en="Projects">收录项目</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-ready">2</span>
+          <span class="stat-label" data-zh="现成可用" data-en="Ready">现成可用</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-open">2</span>
+          <span class="stat-label" data-zh="公开代码" data-en="Open Source">公开代码</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="controls">
+        <div class="filters" role="tablist" aria-label="分类筛选">
+          <button class="filter-pill active" type="button" data-filter="all" data-zh="全部" data-en="All">全部</button>
+          <button class="filter-pill" type="button" data-filter="ready" data-zh="现在能用" data-en="Ready">现在能用</button>
+          <button class="filter-pill" type="button" data-filter="learning" data-zh="学习与阅读" data-en="Learning">学习与阅读</button>
+          <button class="filter-pill" type="button" data-filter="utility" data-zh="日常效率" data-en="Utilities">日常效率</button>
+          <button class="filter-pill" type="button" data-filter="ai" data-zh="智能项目" data-en="AI">智能项目</button>
+        </div>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="tool-search"
+            class="search-input"
+            type="search"
+            placeholder="搜索工具名称或用途..."
+            data-placeholder-zh="搜索工具名称或用途..."
+            data-placeholder-en="Search tools or keywords..."
+            aria-label="搜索工具"
+          />
+        </div>
+      </div>
+
+      <div class="tool-grid" id="tool-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div class="about-card">
+        <div>
+          <h2 data-zh="关于这个主页" data-en="About This Hub">关于这个主页</h2>
+          <p data-zh="以前做的工具分散在不同地方，想用的时候总要翻半天网址。现在把它们统一收到这一个页面里，想用哪个点开哪个；需要保存个人数据的在线应用继续独立运行，互不影响，更稳妥也更好维护。"
+             data-en="My projects used to be scattered across separate links. This hub brings them together under one roof — lightweight tools run right inside their sub-pages, while password-protected apps stay safely isolated and easy to maintain.">
+            以前做的工具分散在不同地方，想用的时候总要翻半天网址。现在把它们统一收到这一个页面里，想用哪个点开哪个；需要保存个人数据的在线应用继续独立运行，互不影响，更稳妥也更好维护。
+          </p>
+        </div>
+        <div class="about-links">
+          <a class="about-link-item" href="https://github.com/spacerockman" target="_blank" rel="noopener noreferrer">
+            <span>GitHub · @spacerockman</span>
+            <span class="about-link-meta" data-zh="查看全部代码 →" data-en="Browse repos →">查看全部代码 →</span>
+          </a>
+          <a class="about-link-item" href="https://pte-memory.onrender.com" target="_blank" rel="noopener noreferrer">
+            <span data-zh="PTE 记忆助手（直达）" data-en="PTE Memory Helper (Direct)">PTE 记忆助手（直达）</span>
+            <span class="about-link-meta" data-zh="独立在线应用 →" data-en="Live service →">独立在线应用 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 JOJO</span>
+      <span data-zh="持续更新 · 新增工具只需加一个页面和一条清单" data-en="Always growing · Built to stay simple and fast">持续更新 · 新增工具只需加一个页面和一条清单</span>
+    </div>
+  </footer>
+
+  <script src="./data/tools.js"></script>
+  <script src="./assets/app.js"></script>
+  <script>
+    window.initToolGrid();
+  </script>
+</body>
+</html>

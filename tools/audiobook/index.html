@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>有声书小工具 · JOJO 的工具主页</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark">JJ</span>
+        <span>JOJO</span>
+        <span class="brand-sub" data-zh="个人工具站" data-en="Personal Hub">个人工具站</span>
+      </a>
+      <nav class="topbar-actions">
+        <a class="nav-link" href="../../" data-zh="返回主页" data-en="Home">返回主页</a>
+        <button class="icon-btn" type="button" data-lang-toggle>EN</button>
+        <button class="icon-btn" type="button" data-theme-toggle></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container subpage-main">
+    <a class="breadcrumb" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <span data-zh="返回全部工具" data-en="Back to all tools">返回全部工具</span>
+    </a>
+
+    <div class="subpage-hero">
+      <div class="subpage-title-group">
+        <span class="card-icon amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </span>
+        <div>
+          <span class="badge soon" style="margin-bottom: 10px;">
+            <span class="badge-dot"></span>
+            <span data-zh="开发中 · 预留入口" data-en="In Progress · Coming Soon">开发中 · 预留入口</span>
+          </span>
+          <h1 data-zh="有声书小工具" data-en="Audiobook Studio">有声书小工具</h1>
+          <p data-zh="这里已经提前留好了子页面位置。等有声书工具做好后，直接放进来就能从主页点开使用。"
+             data-en="This sub-page is reserved for the upcoming audiobook tool. Once it's built, you'll be able to open and use it directly from here.">
+            这里已经提前留好了子页面位置。等有声书工具做好后，直接放进来就能从主页点开使用。
+          </p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn" href="../../" data-zh="先回主页" data-en="Back Home">先回主页</a>
+      </div>
+    </div>
+
+    <div class="note-box amber">
+      <span aria-hidden="true">🛠️</span>
+      <span data-zh="下一步只需要把新做好的有声书页面放进 tools/audiobook/ 文件夹，并把 data/tools.js 里这一项的状态改成“在线运行”或“网页直用”，主页就会自动更新。"
+            data-en="When ready, drop the audiobook page into tools/audiobook/ and update its status in data/tools.js — the homepage card updates automatically.">
+        下一步只需要把新做好的有声书页面放进 tools/audiobook/ 文件夹，并把 data/tools.js 里这一项的状态改成“在线运行”或“网页直用”，主页就会自动更新。
+      </span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 JOJO</span>
+      <span data-zh="敬请期待" data-en="Coming soon">敬请期待</span>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>
