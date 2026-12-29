@@ -2,6 +2,12 @@
 
 这是统一收集和打开所有个人工具的纯网页主页，点开任意卡片即可进入对应的独立子页面。
 
+## 当前收录的 3 个工具
+
+- **PTE 记忆助手**：卡片直接跳转到独立应用 `https://pte-memory.onrender.com`
+- **有声书**：站内子页面 `tools/audiobook/`
+- **奇门遁甲**：站内子页面 `tools/qimen/`（算法来自 `qfdk/qimen`，已打包到 `qimen-engine.js`，纯浏览器本地计算）
+
 ## 目录说明
 
 - `index.html`：主页总入口

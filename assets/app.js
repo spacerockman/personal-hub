@@ -9,6 +9,8 @@
     pulse: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
     cpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`,
     headphones: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
+    compass: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+    external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`,
     arrow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
     sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
     moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
@@ -102,12 +104,10 @@
     const data = window.TOOL_HUB_DATA;
     if (statTotal) statTotal.textContent = String(data.length);
     if (statReady) {
-      statReady.textContent = String(
-        data.filter((item) => item.status === "live" || item.status === "tool").length
-      );
+      statReady.textContent = String(data.filter((item) => !item.external).length);
     }
     if (statOpen) {
-      statOpen.textContent = String(data.filter((item) => item.status === "open").length);
+      statOpen.textContent = String(data.filter((item) => item.external).length);
     }
 
     function escapeHtml(str) {
@@ -154,14 +154,21 @@
 
       grid.innerHTML = items
         .map((item) => {
-          const isFeatured = item.featured && activeFilter === "all" && !q;
+          const isExternal = Boolean(item.external);
           const iconTone = item.tone && item.tone !== "neutral" ? ` ${item.tone}` : "";
           const tagsHtml = (item.tags[lang] || [])
             .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
             .join("");
+          const cardCta = isExternal
+            ? lang === "en"
+              ? "Open app"
+              : "跳转到应用"
+            : ctaText;
+          const cardIcon = isExternal ? ICONS.external : ICONS.arrow;
+          const linkAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
 
           return `
-            <a class="tool-card${isFeatured ? " featured" : ""}" href="${escapeHtml(item.href)}">
+            <a class="tool-card" href="${escapeHtml(item.href)}"${linkAttrs}>
               <div class="card-top">
                 <span class="card-icon${iconTone}">${ICONS[item.icon] || ICONS.cpu}</span>
                 <span class="badge ${escapeHtml(item.status)}">
@@ -173,7 +180,7 @@
               <p class="card-desc">${escapeHtml(item.description[lang])}</p>
               <div class="card-footer">
                 <div class="tags">${tagsHtml}</div>
-                <span class="card-cta">${ctaText}${ICONS.arrow}</span>
+                <span class="card-cta">${cardCta}${cardIcon}</span>
               </div>
             </a>
           `;

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-zh="奇门遁甲排盘 · JOJO 的工具主页" data-en="Qimen Dunjia · JOJO Hub">奇门遁甲排盘 · JOJO 的工具主页</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+  <link rel="stylesheet" href="./qimen.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark">JJ</span>
+        <span>JOJO</span>
+        <span class="brand-sub" data-zh="个人工具站" data-en="Personal Hub">个人工具站</span>
+      </a>
+      <nav class="topbar-actions">
+        <a class="nav-link" href="../../" data-zh="返回主页" data-en="Home">返回主页</a>
+        <button class="icon-btn" type="button" data-lang-toggle>EN</button>
+        <button class="icon-btn" type="button" data-theme-toggle></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container subpage-main">
+    <a class="breadcrumb" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <span data-zh="返回全部工具" data-en="Back to all tools">返回全部工具</span>
+    </a>
+
+    <div class="subpage-hero">
+      <div class="subpage-title-group">
+        <span class="card-icon blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        </span>
+        <div>
+          <span class="badge tool" style="margin-bottom: 10px;">
+            <span class="badge-dot"></span>
+            <span data-zh="站内直用 · 本地排盘" data-en="Runs Locally in Browser">站内直用 · 本地排盘</span>
+          </span>
+          <h1 data-zh="奇门遁甲排盘" data-en="Qimen Dunjia">奇门遁甲排盘</h1>
+          <p data-zh="打开即可按当前时间或自选时间排九宫盘，点击任意一宫就能看到八神、九星、八门、暗干、克应和详细解盘。"
+             data-en="Cast a 9-palace Qimen Dunjia chart for now or any custom date and time directly in your browser. Click any palace for detailed readings.">
+            打开即可按当前时间或自选时间排九宫盘，点击任意一宫就能看到八神、九星、八门、暗干、克应和详细解盘。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="qm-controls">
+      <div class="qm-field">
+        <label for="qm-date" data-zh="日期" data-en="Date">日期</label>
+        <input class="qm-input" type="date" id="qm-date" />
+      </div>
+      <div class="qm-field">
+        <label for="qm-time" data-zh="时间" data-en="Time">时间</label>
+        <input class="qm-input" type="time" id="qm-time" />
+      </div>
+      <div class="qm-field">
+        <label for="qm-purpose" data-zh="关注事项" data-en="Focus">关注事项</label>
+        <select class="qm-select" id="qm-purpose">
+          <option value="综合">综合</option>
+          <option value="事业">事业</option>
+          <option value="财运">财运</option>
+          <option value="感情">感情</option>
+          <option value="健康">健康</option>
+          <option value="出行">出行</option>
+          <option value="学业">学业</option>
+          <option value="官司">官司</option>
+        </select>
+      </div>
+      <div class="qm-actions">
+        <button class="btn" type="button" id="qm-btn-now" data-zh="回到当前时间" data-en="Now">回到当前时间</button>
+        <button class="btn primary" type="button" id="qm-btn-calc" data-zh="重新排盘" data-en="Calculate">重新排盘</button>
+      </div>
+    </div>
+
+    <section class="qm-summary" id="qm-summary" aria-label="盘面概览"></section>
+
+    <section class="qm-main-grid">
+      <div class="qm-board" id="qm-board" aria-label="九宫格盘面"></div>
+      <aside class="qm-detail" id="qm-detail" aria-live="polite"></aside>
+    </section>
+
+    <section class="qm-extra-grid">
+      <div class="panel">
+        <h2 data-zh="本盘格局" data-en="Key Patterns">本盘格局</h2>
+        <div class="qm-pattern-list" id="qm-patterns"></div>
+      </div>
+      <div class="panel">
+        <h2 data-zh="综合参考" data-en="Reading Notes">综合参考</h2>
+        <div id="qm-suggestions"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 JOJO</span>
+      <span data-zh="仅在浏览器本地计算 · 仅供学习参考（算法来自 qfdk/qimen）" data-en="Calculated locally in your browser · Engine adapted from qfdk/qimen (ISC)">仅在浏览器本地计算 · 仅供学习参考（算法来自 qfdk/qimen）</span>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js"></script>
+  <script src="./qimen-engine.js"></script>
+  <script src="./qimen.js"></script>
+</body>
+</html>

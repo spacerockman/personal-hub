@@ -30,27 +30,27 @@
       <div>
         <div class="hero-eyebrow">
           <span class="hero-eyebrow-dot"></span>
-          <span data-zh="点开任意卡片，即可进入对应子页面" data-en="Pick any card to open its dedicated page">点开任意卡片，即可进入对应子页面</span>
+          <span data-zh="三个常用工具，一个入口打开" data-en="Three everyday tools, one clean hub">三个常用工具，一个入口打开</span>
         </div>
         <h1 data-zh="我做的工具，都在这里。" data-en="Everything I build, in one place.">我做的工具，都在这里。</h1>
         <p class="hero-desc"
-           data-zh="这是我的个人主页和工具总入口，用来收集日常开发的学习助手、网页小工具和智能项目。每个工具都有自己独立的页面，打开就能看说明或直接使用。"
-           data-en="A calm home for my personal tools, learning apps, and AI experiments. Every card opens its own dedicated page with details or an interactive workspace.">
-          这是我的个人主页和工具总入口，用来收集日常开发的学习助手、网页小工具和智能项目。每个工具都有自己独立的页面，打开就能看说明或直接使用。
+           data-zh="英语记忆助手点开直接跳转独立应用；有声书和奇门遁甲都直接在这个网站的子页面里打开就能用。"
+           data-en="Jump straight into PTE Memory Helper, or open Audiobook Studio and Qimen Dunjia directly as built-in sub-pages.">
+          英语记忆助手点开直接跳转独立应用；有声书和奇门遁甲都直接在这个网站的子页面里打开就能用。
         </p>
       </div>
       <div class="hero-stats" aria-label="工具统计">
         <div class="stat">
-          <span class="stat-value" id="stat-total">5</span>
-          <span class="stat-label" data-zh="收录项目" data-en="Projects">收录项目</span>
+          <span class="stat-value" id="stat-total">3</span>
+          <span class="stat-label" data-zh="全部工具" data-en="Tools">全部工具</span>
         </div>
         <div class="stat">
           <span class="stat-value" id="stat-ready">2</span>
-          <span class="stat-label" data-zh="现成可用" data-en="Ready">现成可用</span>
+          <span class="stat-label" data-zh="站内运行" data-en="Sub-pages">站内运行</span>
         </div>
         <div class="stat">
-          <span class="stat-value" id="stat-open">2</span>
-          <span class="stat-label" data-zh="公开代码" data-en="Open Source">公开代码</span>
+          <span class="stat-value" id="stat-open">1</span>
+          <span class="stat-label" data-zh="跳转应用" data-en="External">跳转应用</span>
         </div>
       </div>
     </section>
@@ -59,10 +59,8 @@
       <div class="controls">
         <div class="filters" role="tablist" aria-label="分类筛选">
           <button class="filter-pill active" type="button" data-filter="all" data-zh="全部" data-en="All">全部</button>
-          <button class="filter-pill" type="button" data-filter="ready" data-zh="现在能用" data-en="Ready">现在能用</button>
-          <button class="filter-pill" type="button" data-filter="learning" data-zh="学习与阅读" data-en="Learning">学习与阅读</button>
-          <button class="filter-pill" type="button" data-filter="utility" data-zh="日常效率" data-en="Utilities">日常效率</button>
-          <button class="filter-pill" type="button" data-filter="ai" data-zh="智能项目" data-en="AI">智能项目</button>
+          <button class="filter-pill" type="button" data-filter="subpage" data-zh="站内子页面" data-en="Sub-pages">站内子页面</button>
+          <button class="filter-pill" type="button" data-filter="external" data-zh="跳转应用" data-en="External">跳转应用</button>
         </div>
 
         <div class="search-wrap">
@@ -95,13 +93,17 @@
           </p>
         </div>
         <div class="about-links">
-          <a class="about-link-item" href="https://github.com/spacerockman" target="_blank" rel="noopener noreferrer">
-            <span>GitHub · @spacerockman</span>
-            <span class="about-link-meta" data-zh="查看全部代码 →" data-en="Browse repos →">查看全部代码 →</span>
-          </a>
           <a class="about-link-item" href="https://pte-memory.onrender.com" target="_blank" rel="noopener noreferrer">
             <span data-zh="PTE 记忆助手（直达）" data-en="PTE Memory Helper (Direct)">PTE 记忆助手（直达）</span>
-            <span class="about-link-meta" data-zh="独立在线应用 →" data-en="Live service →">独立在线应用 →</span>
+            <span class="about-link-meta" data-zh="独立在线应用 ↗" data-en="Live service ↗">独立在线应用 ↗</span>
+          </a>
+          <a class="about-link-item" href="./tools/audiobook/">
+            <span data-zh="有声书（站内子页面）" data-en="Audiobook Studio">有声书（站内子页面）</span>
+            <span class="about-link-meta" data-zh="打开即用 →" data-en="Open →">打开即用 →</span>
+          </a>
+          <a class="about-link-item" href="./tools/qimen/">
+            <span data-zh="奇门遁甲（站内子页面）" data-en="Qimen Dunjia">奇门遁甲（站内子页面）</span>
+            <span class="about-link-meta" data-zh="打开即用 →" data-en="Open →">打开即用 →</span>
           </a>
         </div>
       </div>
